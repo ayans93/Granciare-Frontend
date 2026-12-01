@@ -4,11 +4,14 @@
  * To update the pin: replace the `q` value in MAP_URL with the real address or coordinates.
  */
 
+import { useState } from 'react';
 import { useTranslation } from '../i18n/LanguageContext';
 import './LocationSection.css';
 
 const MAP_URL =
   'https://maps.google.com/maps?width=100%25&height=100%25&hl=en&q=Todi,+Umbria,+Italy&t=&z=10&ie=UTF8&iwloc=B&output=embed';
+// Same place in Google Maps (opens in a new tab)
+const MAPS_LINK = 'https://www.google.com/maps/search/?api=1&query=Todi,+Umbria,+Italy';
 
 // ── Category icons (inline SVG) ────────────────────────────────
 const icons = {
@@ -31,6 +34,8 @@ const icons = {
 
 export default function LocationSection() {
   const { t, ta, lang } = useTranslation();
+  // Google Maps sets its own cookies, so the map only loads when the visitor asks for it
+  const [showMap, setShowMap] = useState(false);
 
   // ta() resolves the `category` string but `places` array passes through as raw —
   // we manually pick the right language for each place's detail below.
@@ -50,15 +55,28 @@ export default function LocationSection() {
 
       {/* Map + places */}
       <div className="location__body">
-        {/* Google Maps embed */}
+        {/* Map: a placeholder until the visitor chooses to load Google Maps */}
         <div className="location__map">
-          <iframe
-            title="Granciare Estate location"
-            src={MAP_URL}
-            allowFullScreen
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-          />
+          {showMap ? (
+            <iframe
+              title="Granciare Estate location"
+              src={MAP_URL}
+              allowFullScreen
+              referrerPolicy="no-referrer-when-downgrade"
+            />
+          ) : (
+            <div className="location__map-placeholder">
+              <svg className="location__map-pin" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/>
+              </svg>
+              <p className="location__map-title">{t('loc.mapTitle')}</p>
+              <div className="location__map-actions">
+                <button type="button" className="btn btn-gold" onClick={() => setShowMap(true)}>{t('loc.showMap')}</button>
+                <a href={MAPS_LINK} target="_blank" rel="noreferrer" className="location__map-link">{t('loc.openMaps')} ↗</a>
+              </div>
+              <p className="location__map-note">{t('loc.mapNote')}</p>
+            </div>
+          )}
         </div>
 
         {/* Nearby places */}

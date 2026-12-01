@@ -6,7 +6,7 @@
 import { useTranslation } from '../i18n/LanguageContext';
 import './Legal.css';
 
-const UPDATED = '17 November 2026';
+const UPDATED = '1 December 2026';
 
 function LegalPage({ title, children }) {
   const { t } = useTranslation();
@@ -32,10 +32,9 @@ export function PrivacyPolicy() {
 
       <h2>What we collect</h2>
       <ul>
-        <li><strong>Stay enquiries:</strong> name, email, phone number, travel dates, number of guests, special requests and any message you add.</li>
+        <li><strong>Stay enquiries:</strong> name, email, phone number, travel dates, accommodation choice, number of infants, special requests and any message you add.</li>
         <li><strong>Solivé orders:</strong> name, email, phone number, delivery address, quantity and any message you add.</li>
         <li><strong>Mailing lists:</strong> your email (and name, if given) when you register interest in Poderetto or the next Solivé harvest.</li>
-        <li><strong>On your device:</strong> your language choice and preview sign-in are stored in your browser so the site remembers them.</li>
       </ul>
 
       <h2>Why we use it</h2>
@@ -46,6 +45,14 @@ export function PrivacyPolicy() {
 
       <h2>How long we keep it</h2>
       <p>Enquiries that do not lead to a booking are deleted within 24 months. Booking and order records are kept as long as Italian tax and accounting rules require. Mailing-list entries are kept until you unsubscribe.</p>
+
+      <h2>Cookies and similar technologies</h2>
+      <p>This website does not use advertising, profiling or analytics cookies, and it does not track you across other websites. It only stores what is strictly necessary for the site to work, so no cookie banner or consent is required (Italian Data Protection Authority guidelines on cookies, 10 June 2021).</p>
+      <ul>
+        <li><strong>Language preference</strong> (<code>granciare_lang</code>, browser local storage): remembers the language you chose. Kept until you clear your browser data.</li>
+        <li><strong>Staff sign-in</strong> (Supabase session, browser local storage): used only on the estate's private admin area, never for website visitors.</li>
+      </ul>
+      <p>Fonts are served from our own website, so loading a page does not send your data to font providers. The map in the Location section is provided by Google Maps and loads only if you click "Show interactive map"; Google may then set its own cookies under <a href="https://policies.google.com/privacy" target="_blank" rel="noreferrer">Google's privacy policy</a>. Links to Instagram, Facebook and WhatsApp take you to those services, which apply their own policies. You can delete stored data at any time in your browser settings.</p>
 
       <h2>Your rights</h2>
       <p>You can ask to access, correct, delete or export your data, object to its use, or withdraw consent at any time by emailing <a href="mailto:info@granciare.com">info@granciare.com</a> / <a href="mailto:enquiry@granciare.com">enquiry@granciare.com</a>. You may also complain to the Italian data protection authority (Garante per la protezione dei dati personali).</p>

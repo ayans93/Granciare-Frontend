@@ -54,6 +54,30 @@
   display: block;
 }
 
+/* Map placeholder (Google Maps loads only on request) */
+.location__map-placeholder {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 14px; padding: 24px; text-align: center;
+  background-color: var(--cream);
+  background-image:
+    radial-gradient(circle at 50% 45%, transparent 0 60px, rgba(138,127,114,0.10) 61px 62px, transparent 63px 110px, rgba(138,127,114,0.08) 111px 112px, transparent 113px 170px, rgba(138,127,114,0.06) 171px 172px, transparent 173px),
+    linear-gradient(rgba(138,127,114,0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(138,127,114,0.07) 1px, transparent 1px);
+  background-size: auto, 40px 40px, 40px 40px;
+}
+.location__map-pin { color: var(--terracotta, #b5654a); }
+.location__map-title { font-family: var(--font-serif); font-size: 20px; color: var(--charcoal); }
+.location__map-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 20px; }
+.location__map-link { font-size: 13px; font-weight: 500; color: var(--charcoal); text-decoration: underline; text-underline-offset: 3px; }
+.location__map-note { font-size: 12px; color: var(--stone, #8a7f72); max-width: 340px; line-height: 1.5; }
+@media (max-width: 600px) {
+  .location__map { aspect-ratio: auto; min-height: 300px; }
+  .location__map-placeholder { gap: 10px; padding: 16px; }
+  .location__map-title { font-size: 17px; }
+  .location__map-note { font-size: 11px; }
+}
+
 /* Places panel */
 .location__places {
   display: flex;

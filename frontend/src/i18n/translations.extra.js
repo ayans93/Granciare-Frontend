@@ -228,6 +228,14 @@ const extra = {
     explorePoderetto: L('Explore Poderetto →', 'Scopri Poderetto →', 'Descubre Poderetto →', 'Découvrir Poderetto →', 'Descobrir Poderetto →', 'Objevte Poderetto →', 'Откройте Poderetto →'),
   },
 
+  /* ── Location map (loads Google Maps only on request) ── */
+  loc: {
+    mapTitle:     L('Granciare Estate · Umbria, Italy', 'Tenuta Granciare · Umbria, Italia', 'Finca Granciare · Umbría, Italia', 'Domaine Granciare · Ombrie, Italie', 'Herdade Granciare · Úmbria, Itália', 'Statek Granciare · Umbrie, Itálie', 'Поместье Granciare · Умбрия, Италия'),
+    showMap:      L('Show interactive map', 'Mostra la mappa interattiva', 'Mostrar el mapa interactivo', 'Afficher la carte interactive', 'Mostrar o mapa interativo', 'Zobrazit interaktivní mapu', 'Показать интерактивную карту'),
+    openMaps:     L('Open in Google Maps', 'Apri in Google Maps', 'Abrir en Google Maps', 'Ouvrir dans Google Maps', 'Abrir no Google Maps', 'Otevřít v Google Maps', 'Открыть в Google Maps'),
+    mapNote:      L('The interactive map is provided by Google, which may set cookies once it loads.', 'La mappa interattiva è fornita da Google, che può impostare cookie una volta caricata.', 'El mapa interactivo lo proporciona Google, que puede instalar cookies al cargarse.', 'La carte interactive est fournie par Google, qui peut déposer des cookies une fois chargée.', 'O mapa interativo é fornecido pela Google, que pode definir cookies quando é carregado.', 'Interaktivní mapu poskytuje Google, který po jejím načtení může ukládat cookies.', 'Интерактивная карта предоставляется Google, который после загрузки может сохранять файлы cookie.'),
+  },
+
   /* ── 404 + legal ────────────────────────────────────── */
   nf: {
     title:        L('Page not found', 'Pagina non trovata', 'Página no encontrada', 'Page introuvable', 'Página não encontrada', 'Stránka nenalezena', 'Страница не найдена'),
