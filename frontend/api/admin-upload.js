@@ -16,15 +16,36 @@ async function ensureBucket(supabase) {
   return error && !/already exists/i.test(error.message) ? error : null
 }
 
-const CATEGORIES = [
-  'mansion', 'landscape', 'pool', 'dining', 'kitchen',
-  'bedrooms', 'living_areas', 'bathrooms', 'lounge_bar', 'olive_oil', 'awards',
-]
+// Stay tab: Granciare villa photos (estate_olive_oil = olive oil photos shown on the Granciare page).
+// Olive Oil tab: Solivé page photos (olive_oil = product gallery, awards = award logos and certificate).
+const TAB_CATEGORIES = {
+  stay: {
+    list: ['mansion', 'landscape', 'pool', 'dining', 'kitchen', 'bedrooms', 'living_areas', 'bathrooms', 'lounge_bar', 'estate_olive_oil'],
+    fallback: 'landscape',
+    guide: `- mansion = exterior/facade of the stone villa building
+            - landscape = gardens, trees, countryside views, olive groves (non-harvest)
+            - pool = swimming pool, pool area, sun loungers
+            - dining = dining room, dining table, formal eating areas
+            - kitchen = kitchen, cooking areas
+            - bedrooms = bedrooms, beds, sleeping areas
+            - living_areas = living rooms, lounges, sitting areas
+            - bathrooms = bathrooms, showers, bathtubs
+            - lounge_bar = bar area, wine cellar, outdoor lounge
+            - estate_olive_oil = olive harvest, olive oil bottles, oil production`,
+  },
+  oil: {
+    list: ['olive_oil', 'awards'],
+    fallback: 'olive_oil',
+    guide: `- olive_oil = olive harvest, olive trees, olive oil bottles, oil production, labels
+            - awards = award logos, medals, trophies, certificates, plaques`,
+  },
+}
 
 // Model used to guess the category; override with CATEGORISE_MODEL in Vercel if needed
 export const CATEGORISE_MODEL = process.env.CATEGORISE_MODEL || 'claude-haiku-5-5'
 
-async function categorise(base64, mediaType, fallback) {
+async function categorise(base64, mediaType, tab) {
+  const { list, fallback, guide } = TAB_CATEGORIES[tab] || TAB_CATEGORIES.stay
   if (!process.env.ANTHROPIC_API_KEY) {
     console.error('categorise skipped: ANTHROPIC_API_KEY not set')
     return { category: fallback, categorised: false, reason: 'ANTHROPIC_API_KEY is not set in Vercel' }
@@ -40,25 +61,15 @@ async function categorise(base64, mediaType, fallback) {
           { type: 'image', source: { type: 'base64', media_type: mediaType, data: base64 } },
           {
             type: 'text',
-            text: `Categorise this property photo. Reply with ONE word from this list only: ${CATEGORIES.join(', ')}.
-            - mansion = exterior/facade of the stone villa building
-            - landscape = gardens, trees, countryside views, olive groves (non-harvest)
-            - pool = swimming pool, pool area, sun loungers
-            - dining = dining room, dining table, formal eating areas
-            - kitchen = kitchen, cooking areas
-            - bedrooms = bedrooms, beds, sleeping areas
-            - living_areas = living rooms, lounges, sitting areas
-            - bathrooms = bathrooms, showers, bathtubs
-            - lounge_bar = bar area, wine cellar, outdoor lounge
-            - olive_oil = olive harvest, olive trees, olive oil bottles, oil production
-            - awards = trophies, certificates, award medals, plaques
+            text: `Categorise this photo. Reply with ONE word from this list only: ${list.join(', ')}.
+            ${guide}
             Reply with exactly one word.`,
           },
         ],
       }],
     })
     const cat = msg.content[0].text.trim().toLowerCase().replace(/[^a-z_]/g, '')
-    if (CATEGORIES.includes(cat)) return { category: cat, categorised: true }
+    if (list.includes(cat)) return { category: cat, categorised: true }
     console.error('categorise: unexpected answer', cat)
     return { category: fallback, categorised: false, reason: `Unexpected answer from the model: "${cat}"` }
   } catch (e) {
@@ -140,7 +151,7 @@ export default async function handler(req, res) {
 
     // AI categorisation
     const base64 = fileBuffer.toString('base64')
-    const { category, categorised, reason } = await categorise(base64, fileMediaType, tab === 'oil' ? 'olive_oil' : 'landscape')
+    const { category, categorised, reason } = await categorise(base64, fileMediaType, tab === 'oil' ? 'oil' : 'stay')
 
     // Upload to Supabase Storage
     const { error: upErr } = await supabase.storage.from(BUCKET).upload(filePath, fileBuffer, {

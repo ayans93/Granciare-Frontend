@@ -7,6 +7,13 @@ import { BOTTLE_SIZES, sizeById, checkOrder, formatVolume } from '../lib/oilRule
 import { COUNTRY_CODES, guessCountry, countryName, FIVE_L_SERVICEABLE } from '../lib/countries';
 import './OliveOil.css';
 import { anyInView } from '../lib/inView';
+import { useSitePhotos, fetchSitePhotos, categoryPhotos } from '../lib/sitePhotos';
+import { Lightbox } from '../components/PhotoAlbum';
+
+// Built-in images, used only if Admin > Photos cannot be reached
+const FALLBACK_AWARD_BADGE = '/images/olive-oil/solivé-gold-award-2026.png';
+const FALLBACK_CERTIFICATE = '/images/olive-oil/solivé-dubai-gold-award-certificate.png';
+const GALLERY_THUMBS = 5;
 
 const GALLERY_IMGS = [
   { src: '/images/olive-oil/solivé-bottle-500ml.png',             alt: 'Solivé 500ml bottle' },
@@ -105,6 +112,21 @@ export default function OliveOil() {
 
   // Product interactions
   const [galleryIdx, setGalleryIdx]         = useState(0);
+  const [lightboxIdx, setLightboxIdx]       = useState(null);
+
+  // Photos from Admin > Photos > Olive Oil (olive oil = gallery, awards = badge, logos, certificate)
+  const adminPhotos = useSitePhotos();
+  const [photosReady, setPhotosReady] = useState(false);
+  useEffect(() => { fetchSitePhotos().finally(() => setPhotosReady(true)); }, []);
+  const adminDown   = photosReady && !adminPhotos;
+  const gallery     = adminDown ? GALLERY_IMGS : (categoryPhotos(adminPhotos, 'olive_oil') || []);
+  const awards      = categoryPhotos(adminPhotos, 'awards') || [];
+  const certificate = adminDown ? FALLBACK_CERTIFICATE : (awards.find(a => a.certificate)?.src || FALLBACK_CERTIFICATE);
+  const shownAwards = awards.filter(a => !a.certificate);
+  const awardBadge  = adminDown ? { src: FALLBACK_AWARD_BADGE, alt: 'Dubai IOOC Gold 2026' } : (shownAwards.find(a => a.featured) || shownAwards[0] || null);
+  const awardLogos  = adminDown ? CERT_LOGOS : shownAwards.filter(a => a !== awardBadge);
+  const mainIdx     = Math.min(galleryIdx, Math.max(gallery.length - 1, 0));
+  const moreCount   = gallery.length - (GALLERY_THUMBS - 1);
 
   // Harvest signup
   const [harvestEmail, setHarvestEmail]         = useState('');
@@ -220,14 +242,12 @@ export default function OliveOil() {
           </h1>
           <p className="olive-hero__sub">{t('oliveOil.heroSub')}</p>
           <div className="hero-trust-row">
-            <img
-              src="/images/olive-oil/solivé-gold-award-2026.png"
-              alt="Dubai IOOC Gold 2026"
-              className="hero-award-badge"
-            />
+            {awardBadge && (
+              <img src={awardBadge.src} alt={awardBadge.alt || 'Solivé award'} className="hero-award-badge" />
+            )}
             <div className="hero-trust-pills">
               <span className="trust-pill">🏆 Dubai IOOC Gold 2026</span>
-              <a href="/images/olive-oil/solivé-dubai-gold-award-certificate.png" target="_blank" rel="noreferrer" className="trust-pill trust-pill--link">{t('olv.certificate')}</a>
+              <a href={certificate} target="_blank" rel="noreferrer" className="trust-pill trust-pill--link">{t('olv.certificate')}</a>
             </div>
           </div>
           <a href="#order" className="btn btn-gold mt-32">{t('oliveOil.heroBtn')}</a>
@@ -235,18 +255,18 @@ export default function OliveOil() {
       </section>
 
       {/* ── CERT / AWARD LOGOS STRIP ─────────────────────── */}
-      <section className="olive-cert-strip">
+      {awardLogos.length > 0 && <section className="olive-cert-strip">
         <div className="container">
           <span className="cert-strip-label">{t('olv.awardsLabel')}</span>
           <div className="cert-logos-row">
-            {CERT_LOGOS.map(l => (
-              <div key={l.alt} className="cert-logo-wrap">
+            {awardLogos.map(l => (
+              <div key={l.src} className="cert-logo-wrap">
                 <img src={l.src} alt={l.alt} />
               </div>
             ))}
           </div>
         </div>
-      </section>
+      </section>}
 
       {/* ── PRODUCT SECTION ──────────────────────────────── */}
       <section className="section olive-product" id="order">
@@ -256,24 +276,42 @@ export default function OliveOil() {
             {/* Gallery */}
             <div className="product-gallery">
               <div className="product-gallery__main">
-                <img
-                  src={GALLERY_IMGS[galleryIdx].src}
-                  alt={GALLERY_IMGS[galleryIdx].alt}
-                  className="product-gallery__main-img"
+                {gallery[mainIdx] && (
+                  <img
+                    src={gallery[mainIdx].src}
+                    alt={gallery[mainIdx].alt}
+                    className="product-gallery__main-img"
+                    onClick={() => setLightboxIdx(mainIdx)}
+                    style={{ cursor: 'zoom-in' }}
+                  />
+                )}
+              </div>
+              {gallery.length > 1 && (
+                <div className="product-gallery__thumbs">
+                  {gallery.slice(0, GALLERY_THUMBS).map((img, i) => {
+                    const isMore = i === GALLERY_THUMBS - 1 && moreCount > 1;
+                    return (
+                      <button
+                        key={img.src}
+                        className={`product-gallery__thumb${i === mainIdx && !isMore ? ' active' : ''}${isMore ? ' product-gallery__thumb--more' : ''}`}
+                        onClick={() => (isMore ? setLightboxIdx(i) : setGalleryIdx(i))}
+                        aria-label={isMore ? t('granciare.showcaseMore', { n: moreCount }) : img.alt}
+                      >
+                        <img src={img.src} alt={img.alt} />
+                        {isMore && <span className="product-gallery__more">{t('granciare.showcaseMore', { n: moreCount })}</span>}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+              {lightboxIdx !== null && gallery.length > 0 && (
+                <Lightbox
+                  images={gallery.map(g => g.src)}
+                  index={Math.min(lightboxIdx, gallery.length - 1)}
+                  onClose={() => setLightboxIdx(null)}
+                  onChange={setLightboxIdx}
                 />
-              </div>
-              <div className="product-gallery__thumbs">
-                {GALLERY_IMGS.map((img, i) => (
-                  <button
-                    key={i}
-                    className={`product-gallery__thumb${i === galleryIdx ? ' active' : ''}`}
-                    onClick={() => setGalleryIdx(i)}
-                    aria-label={img.alt}
-                  >
-                    <img src={img.src} alt={img.alt} />
-                  </button>
-                ))}
-              </div>
+              )}
             </div>
 
             {/* Product info + ordering */}

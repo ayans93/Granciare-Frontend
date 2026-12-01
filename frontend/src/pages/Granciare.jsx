@@ -3,7 +3,7 @@ import BookingWidget from '../components/BookingWidget';
 import GalleryShowcase from '../components/GalleryShowcase';
 import FacilitiesSection from '../components/FacilitiesSection';
 import PhotoAlbum from '../components/PhotoAlbum';
-import { useSitePhotos, featuredPhoto } from '../lib/sitePhotos';
+import { useSitePhotos, categoryPhotos } from '../lib/sitePhotos';
 import LocationSection from '../components/LocationSection';
 import { useTranslation } from '../i18n/LanguageContext';
 import { supabase } from '../lib/supabase';
@@ -120,7 +120,8 @@ export default function Granciare() {
   const [albumOpen, setAlbumOpen] = useState(false);
   const { t, ta } = useTranslation();
   const adminPhotos = useSitePhotos();
-  const oliveTeaser = featuredPhoto(adminPhotos, 'olive_oil') || '/images/olive-oil/teaser.jpeg';
+  // Highlight image: the featured photo of Admin > Photos > Stay > olive oil
+  const oliveTeaser = categoryPhotos(adminPhotos, 'estate_olive_oil')?.[0]?.src || '/images/olive-oil/teaser.jpeg';
   const amenities = ta('granciare.amenities').map((a, i) => ({ ...a, Icon: AMENITY_ICONS[i] }));
 
   // Testimonials — fetch from Supabase, fall back to defaults

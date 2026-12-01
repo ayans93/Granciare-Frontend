@@ -77,3 +77,20 @@ export function featuredPhoto(photos, category) {
   const f = photos?.find(p => p.featured && p.category === category);
   return f ? (isBundled(f) ? f.path : f.url) : null;
 }
+
+/**
+ * All admin photos of one category as [{ src, alt, featured, certificate }],
+ * featured photo first. null while loading or if the photo list is unavailable.
+ */
+export function categoryPhotos(photos, category) {
+  if (!photos) return null;
+  const list = photos.filter(p => p.category === category).map(p => ({
+    src: isBundled(p) ? p.path : p.url,
+    alt: prettify(p.alt),
+    featured: !!p.featured,
+    certificate: !!p.certificate,
+  }));
+  const f = list.findIndex(p => p.featured);
+  if (f > 0) list.unshift(list.splice(f, 1)[0]);
+  return list;
+}

@@ -221,7 +221,7 @@ const allImages = CATEGORIES.slice(1).flatMap(c => c.images);
 CATEGORIES[0].images = allImages;
 
 /* ── Lightbox (single image full-screen) ───────────────────── */
-function Lightbox({ images, index, onClose, onChange }) {
+export function Lightbox({ images, index, onClose, onChange }) {
   useEffect(() => {
     const h = e => {
       if (e.key === 'Escape') onClose();
@@ -264,9 +264,9 @@ function Lightbox({ images, index, onClose, onChange }) {
 const ADMIN_MAP = {
   mansion: ['mansion'], landscape: ['landscape'], pool: ['pool'], dining: ['dining'], kitchen: ['kitchen'],
   bedrooms: ['bedrooms'], living: ['living_areas'], bathrooms: ['bathrooms'], lounge: ['lounge_bar'],
-  farm: ['olive_oil', 'awards'],
+  farm: ['estate_olive_oil', 'olive_oil'],
 };
-const ADMIN_FEATURED = { landscape: 'landscape', pool: 'pool', bedrooms: 'bedrooms', farm: 'olive_oil' };
+const ADMIN_FEATURED = { landscape: 'landscape', pool: 'pool', bedrooms: 'bedrooms', farm: 'estate_olive_oil' };
 
 export default function PhotoAlbum({ onClose, initialCategory = 'all' }) {
   const [activeCat, setActiveCat] = useState(initialCategory);
