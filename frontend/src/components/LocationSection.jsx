@@ -1,17 +1,19 @@
 /**
  * LocationSection
  * Map embed + nearby places for the Granciare page.
- * To update the pin: replace the `q` value in MAP_URL with the real address or coordinates.
+ * To move the pin, change ESTATE (latitude,longitude).
  */
 
 import { useState } from 'react';
 import { useTranslation } from '../i18n/LanguageContext';
 import './LocationSection.css';
 
+// Granciare Estate: 42°49'28.1"N 11°57'40.4"E (Vocabolo Granciare, Allerona TR)
+const ESTATE = '42.824472,11.961222';
 const MAP_URL =
-  'https://maps.google.com/maps?width=100%25&height=100%25&hl=en&q=Todi,+Umbria,+Italy&t=&z=10&ie=UTF8&iwloc=B&output=embed';
-// Same place in Google Maps (opens in a new tab)
-const MAPS_LINK = 'https://www.google.com/maps/search/?api=1&query=Todi,+Umbria,+Italy';
+  `https://maps.google.com/maps?hl=en&q=${ESTATE}&t=&z=11&ie=UTF8&iwloc=B&output=embed`;
+// Same pin in Google Maps (opens in a new tab)
+const MAPS_LINK = `https://www.google.com/maps/search/?api=1&query=${ESTATE}`;
 
 // ── Category icons (inline SVG) ────────────────────────────────
 const icons = {
