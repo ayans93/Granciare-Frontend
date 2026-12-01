@@ -33,6 +33,7 @@ import { getServerClient, hasServiceKey } from './_lib/supabase.js';
 import { notify } from './_lib/notify.js';
 import { escapeHtml as esc, sendMail, ESTATE_EMAIL } from './_lib/mail.js';
 import { BOOKINGS_OPEN_FROM } from './_lib/bookingWindow.js';
+import { stayRuleFor } from './_lib/stayRules.js';
 import { accommodationById } from './_lib/accommodation.js';
 
 // ── CORS helper ───────────────────────────────────────────────
@@ -308,8 +309,9 @@ export default async function handler(req, res) {
     return res.status(400).json({ error: 'Bookings are open from 1 April 2027. Please choose later dates.' });
   }
   const stayNights = Math.round((Date.parse(checkOut) - Date.parse(checkIn)) / 86400000);
-  if (!(stayNights >= 2 && stayNights <= 30)) {
-    return res.status(400).json({ error: 'Stays must be between 2 and 30 nights.' });
+  const stayRule = stayRuleFor(checkIn);
+  if (!(stayNights >= stayRule.min && stayNights <= stayRule.max)) {
+    return res.status(400).json({ error: `Stays starting on these dates must be between ${stayRule.min} and ${stayRule.max} nights.` });
   }
   // Guests choose the accommodation that suits their group (ground floor ~6, first floor ~10,
   // entire villa ~16); only infants (up to 3 years) are counted on the form.

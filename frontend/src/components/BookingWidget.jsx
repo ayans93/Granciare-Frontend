@@ -7,6 +7,7 @@ import { supabase } from '../lib/supabase';
 import { isValidPhone } from '../lib/validation';
 import { nightsLabel } from '../lib/plural';
 import { tagLabel, canonicalTag } from '../lib/tagNames';
+import { stayRuleFor, stayRuleRange, DEFAULT_STAY } from '../lib/stayRules';
 
 const LOCALES = { en: 'en-GB', it: 'it-IT', es: 'es-ES', fr: 'fr-FR', pt: 'pt-PT', cs: 'cs-CZ', ru: 'ru-RU' };
 const DEFAULT_TAGS = [
@@ -103,8 +104,9 @@ export default function BookingWidget({ variant = 'light' }) {
   const [refNumber, setRefNumber] = useState('');
   const submittingRef = useRef(false);
 
-  const MIN_NIGHTS = 2;
-  const MAX_NIGHTS = 30;
+  // Minimum / maximum nights depend on the season of the check-in date
+  const ruleFor = checkIn => stayRuleFor(checkIn) || DEFAULT_STAY;
+  const hintRule = dates.checkIn ? ruleFor(dates.checkIn) : stayRuleRange();
 
   const getNights = (checkIn, checkOut) => {
     if (!checkIn || !checkOut) return 0;
@@ -115,10 +117,11 @@ export default function BookingWidget({ variant = 'light' }) {
     setDates(newDates);
     if (newDates.checkIn && newDates.checkOut) {
       const nights = getNights(newDates.checkIn, newDates.checkOut);
-      if (nights < MIN_NIGHTS) {
-        setDateError(t('booking.tooShort', { min: MIN_NIGHTS }));
-      } else if (nights > MAX_NIGHTS) {
-        setDateError(t('booking.tooLong', { max: MAX_NIGHTS }));
+      const rule = ruleFor(newDates.checkIn);
+      if (nights < rule.min) {
+        setDateError(t('booking.tooShort', { min: rule.min }));
+      } else if (nights > rule.max) {
+        setDateError(t('booking.tooLong', { max: rule.max }));
       } else {
         setDateError('');
       }
@@ -154,12 +157,13 @@ export default function BookingWidget({ variant = 'light' }) {
     }
 
     const nights = getNights(dates.checkIn, dates.checkOut);
-    if (nights < MIN_NIGHTS) {
-      setError(t('booking.tooShort', { min: MIN_NIGHTS }));
+    const rule = ruleFor(dates.checkIn);
+    if (nights < rule.min) {
+      setError(t('booking.tooShort', { min: rule.min }));
       return;
     }
-    if (nights > MAX_NIGHTS) {
-      setError(t('booking.tooLong', { max: MAX_NIGHTS }));
+    if (nights > rule.max) {
+      setError(t('booking.tooLong', { max: rule.max }));
       return;
     }
 
@@ -329,7 +333,7 @@ export default function BookingWidget({ variant = 'light' }) {
           {dateError ? (
             <p className="form-hint form-hint--error">{dateError}</p>
           ) : (
-            <p className="form-hint">{isFloor ? t('bk.minMaxShort', { min: MIN_NIGHTS, max: MAX_NIGHTS }) : t('booking.minMaxHint', { min: MIN_NIGHTS, max: MAX_NIGHTS })}</p>
+            <p className="form-hint">{isFloor ? t('bk.minMaxShort', hintRule) : t('booking.minMaxHint', hintRule)}</p>
           )}
         </div>
 
