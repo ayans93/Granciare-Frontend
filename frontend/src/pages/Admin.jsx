@@ -28,17 +28,22 @@ const STATUS_COLORS = {
   cancelled: 'status--cancelled',
 }
 
-const PHOTO_CATEGORIES = [
-  'mansion', 'landscape', 'pool', 'dining', 'kitchen',
-  'bedrooms', 'living_areas', 'bathrooms', 'lounge_bar', 'olive_oil', 'awards',
-]
+// Stay tab = Granciare page photos; Olive Oil tab = Solivé page photos
+const STAY_CATEGORIES = ['mansion','landscape','pool','dining','kitchen','bedrooms','living_areas','bathrooms','lounge_bar','estate_olive_oil']
+const OIL_CATEGORIES  = ['olive_oil','awards']
+const CATEGORY_LABELS = { estate_olive_oil: 'olive oil', living_areas: 'living areas', lounge_bar: 'lounge bar', olive_oil: 'olive oil' }
+const catLabel = c => CATEGORY_LABELS[c] || c.replace(/_/g, ' ')
 
+// Featuring a photo makes it the lead image of this section (one per category)
 const FEATURED_SECTIONS = {
-  landscape:   'Landscape',
-  pool:        'Facilities and Amenities',
-  bedrooms:    'Rooms & Suites',
-  olive_oil:   'Olive Oil',
+  landscape:        'Landscape',
+  pool:             'Facilities and Amenities',
+  bedrooms:         'Rooms & Suites',
+  estate_olive_oil: 'Olive Oil (Granciare page)',
+  olive_oil:        'Solivé gallery highlight',
+  awards:           'Award highlight',
 }
+const CERTIFICATE_KEY = 'solive_certificate_photo'
 
 // Bottle size shown on an oil order (own column, or written into the message by older setups)
 function oilSize(row) {
@@ -492,14 +497,15 @@ function Photos() {
   const [catFilter, setCatFilter] = useState('all')
   const fileRef = useRef()
 
-  const stayCategories = ['mansion','landscape','pool','dining','kitchen','bedrooms','living_areas','bathrooms','lounge_bar','awards']
-  const oilCategories  = ['olive_oil','awards']
-  const activeCats     = tab === 'stay' ? stayCategories : oilCategories
+  const [certPath, setCertPath] = useState('')
+  const activeCats = tab === 'stay' ? STAY_CATEGORIES : OIL_CATEGORIES
 
   useEffect(() => { fetchPhotos() }, [tab, catFilter])
 
   async function fetchPhotos() {
-    let q = supabase.from('photos').select('*').in('category', tab === 'stay' ? stayCategories : oilCategories)
+    supabase.from('site_config').select('value').eq('key', CERTIFICATE_KEY).maybeSingle()
+      .then(({ data }) => setCertPath(data?.value || ''))
+    let q = supabase.from('photos').select('*').in('category', activeCats)
       .order('created_at', { ascending: false }).order('storage_path', { ascending: true })
     if (catFilter !== 'all') q = q.eq('category', catFilter)
     const { data } = await q
@@ -557,8 +563,15 @@ function Photos() {
     fetchPhotos()
   }
 
+  // One awards photo is the certificate guests download from the Solivé page
+  async function markCertificate(photo) {
+    const { error } = await supabase.from('site_config').upsert([{ key: CERTIFICATE_KEY, value: photo.storage_path }], { onConflict: 'key' })
+    if (error) { setUploadErr(`Could not set the certificate: ${error.message}`); return }
+    setCertPath(photo.storage_path)
+  }
+
   async function deletePhoto(photo) {
-    if (!confirm('Delete this photo?')) return
+    if (!confirm(photo.storage_path === certPath ? 'This is the certificate guests download. Delete it anyway?' : 'Delete this photo?')) return
     await fetch('/api/admin-upload', {
       method: 'DELETE',
       headers: { 'Content-Type': 'application/json', ...(await authHeader()) },
@@ -574,8 +587,8 @@ function Photos() {
       <div className="tab-header">
         <h2>Photos</h2>
         <div className="sub-tabs">
-          <button className={`sub-tab ${tab === 'stay' ? 'active' : ''}`} onClick={() => { setTab('stay'); setCatFilter('all') }}>Stay</button>
-          <button className={`sub-tab ${tab === 'oil'  ? 'active' : ''}`} onClick={() => { setTab('oil');  setCatFilter('all') }}>Olive Oil</button>
+          <button className={`sub-tab ${tab === 'stay' ? 'active' : ''}`} onClick={() => { setTab('stay'); setCatFilter('all') }}>Granciare</button>
+          <button className={`sub-tab ${tab === 'oil'  ? 'active' : ''}`} onClick={() => { setTab('oil');  setCatFilter('all') }}>Solivé</button>
         </div>
       </div>
 
@@ -584,7 +597,7 @@ function Photos() {
           <button className={`filter-btn ${catFilter === 'all' ? 'active' : ''}`} onClick={() => setCatFilter('all')}>All</button>
           {activeCats.map(c => (
             <button key={c} className={`filter-btn ${catFilter === c ? 'active' : ''}`} onClick={() => setCatFilter(c)}>
-              {c.replace('_', ' ')}
+              {catLabel(c)}
             </button>
           ))}
         </div>
@@ -593,6 +606,12 @@ function Photos() {
         </button>
         <input ref={fileRef} type="file" accept="image/*" multiple style={{ display: 'none' }} onChange={e => upload(e.target.files)} />
       </div>
+
+      <p className="photos-hint">
+        {tab === 'stay'
+          ? 'Photos for the Granciare page. The featured "olive oil" photo is the highlight image of the Olive Oil section on the Granciare page.'
+          : 'Photos for the Solivé page. Olive oil: all photos appear in the product gallery, the featured one first. Awards: the featured one is the award badge at the top of the page, the others appear in the awards row, and the one marked Certificate is the certificate guests open.'}
+      </p>
 
       {uploadErr && <p className="form-err" role="alert">{uploadErr}</p>}
 
@@ -603,15 +622,21 @@ function Photos() {
               <img src={p.public_url} alt={p.alt_text} loading="lazy" />
               <div className="photo-card__info">
                 <select className="photo-cat-select" value={p.category} onChange={e => changeCategory(p, e.target.value)} aria-label="Photo category">
-                  {activeCats.map(c => <option key={c} value={c}>{c.replace('_', ' ')}</option>)}
+                  {activeCats.map(c => <option key={c} value={c}>{catLabel(c)}</option>)}
                 </select>
                 {p.is_featured && <span className="photo-featured-badge">Featured</span>}
+                {p.category === 'awards' && p.storage_path === certPath && <span className="photo-featured-badge">Certificate</span>}
               </div>
               <div className="photo-card__actions">
                 {FEATURED_SECTIONS[p.category] && (
                   <button onClick={() => toggleFeatured(p)} className={`btn-sm ${p.is_featured ? 'btn-sm--active' : ''}`}>
                     {p.is_featured ? '★ Featured' : `Feature as ${FEATURED_SECTIONS[p.category]}`}
                   </button>
+                )}
+                {p.category === 'awards' && (
+                  p.storage_path === certPath
+                    ? <button className="btn-sm btn-sm--active" disabled>📄 Certificate</button>
+                    : <button onClick={() => markCertificate(p)} className="btn-sm">Mark as Certificate</button>
                 )}
                 <button onClick={() => deletePhoto(p)} className="btn-sm btn-sm--danger">Delete</button>
               </div>
