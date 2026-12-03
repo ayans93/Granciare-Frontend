@@ -230,7 +230,7 @@ const extra = {
 
   /* ── Header (short label for the Book button on phones) ── */
   navx: {
-    book:         L('Book', 'Prenota', 'Reservar', 'Réserver', 'Reservar', 'Rezervovat', 'Бронировать'),
+    book:         L('Book', 'Prenota', 'Reservar', 'Réserver', 'Reservar', 'Rezervace', 'Бронь'),
   },
 
   /* ── Location map (loads Google Maps only on request) ── */
