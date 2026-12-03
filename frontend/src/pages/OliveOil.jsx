@@ -33,10 +33,7 @@ const CERT_LOGOS = [
 export default function OliveOil() {
   const { t, ta, lang } = useTranslation();
   const steps     = ta('oliveOil.steps');
-  const pairings  = ta('olv.pairings');
-  const storageTips = ta('olv.storage');
   const facts     = ta('oliveOil.facts');
-  const takeaways = ta('oliveOil.takeaways');
 
   // Order form
   const [form, setForm]           = useState({ name: '', phone: '', email: '', address: '', country: '', message: '' });
@@ -432,6 +429,13 @@ export default function OliveOil() {
               >
                 {t('olv.orderWhatsapp')}
               </a>
+
+              {/* Shipping, in one line */}
+              <p className="ship-line">
+                <strong>{t('olv.delivery')}:</strong>{' '}
+                {t('olv.shipEU')} {t('olv.days', { n: '3–5' })} · {t('olv.shipUK')} {t('olv.days', { n: '5–7' })} · {t('olv.shipWorld')} {t('olv.days', { n: '7–10' })}.{' '}
+                {t('olv.shipNote')}.
+              </p>
             </div>
           </div>
         </div>
@@ -461,25 +465,6 @@ export default function OliveOil() {
         </div>
       </section>
 
-      {/* ── FOOD PAIRING ─────────────────────────────────── */}
-      <section className="section olive-pairing">
-        <div className="container">
-          <div className="text-center mb-48">
-            <span className="section-label" style={{ justifyContent: 'center' }}>{t('olv.servingLabel')}</span>
-            <h2 className="section-title">{t('olv.servingTitle')}</h2>
-          </div>
-          <div className="pairing-row">
-            {pairings.map(p => (
-              <div key={p.name} className="pairing-tile">
-                <span className="pairing-emoji">{p.emoji}</span>
-                <span className="pairing-name">{p.name}</span>
-                <span className="pairing-desc">{p.desc}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* ── STEPS ────────────────────────────────────────── */}
       <section className="section olive-steps">
         <div className="container">
@@ -501,57 +486,6 @@ export default function OliveOil() {
                 </div>
               </div>
             ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── SHIPPING + STORAGE ───────────────────────────── */}
-      <section className="section olive-logistics">
-        <div className="container">
-          <div className="logistics-grid">
-            {/* Shipping */}
-            <div className="logistics-col">
-              <span className="section-label">{t('olv.shipLabel')}</span>
-              <h3 className="logistics-h3">{t('olv.shipTitle')}</h3>
-              <div className="ship-cards">
-                <div className="ship-card">
-                  <span className="ship-region">🇮🇹 {t('olv.shipEU')}</span>
-                  <div className="ship-rows">
-                    <div className="ship-row"><span>{t('olv.delivery')}</span><span>{t('olv.days', { n: '3–5' })}</span></div>
-                  </div>
-                </div>
-                <div className="ship-card">
-                  <span className="ship-region">🇬🇧 {t('olv.shipUK')}</span>
-                  <div className="ship-rows">
-                    <div className="ship-row"><span>{t('olv.delivery')}</span><span>{t('olv.days', { n: '5–7' })}</span></div>
-                  </div>
-                </div>
-                <div className="ship-card">
-                  <span className="ship-region">🌍 {t('olv.shipWorld')}</span>
-                  <div className="ship-rows">
-                    <div className="ship-row"><span>{t('olv.delivery')}</span><span>{t('olv.days', { n: '7–10' })}</span></div>
-                  </div>
-                </div>
-              </div>
-              <p className="logistics-note">{t('olv.shipNote')}</p>
-            </div>
-
-            {/* Storage */}
-            <div className="logistics-col">
-              <span className="section-label">{t('olv.storeLabel')}</span>
-              <h3 className="logistics-h3">{t('olv.storeTitle')}</h3>
-              <div className="storage-tiles">
-                {storageTips.map(tip => (
-                  <div key={tip.ico} className="storage-tile">
-                    <span className="storage-ico">{tip.ico}</span>
-                    <div>
-                      <span className="storage-title">{tip.title}</span>
-                      <span className="storage-sub">{tip.sub}</span>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
           </div>
         </div>
       </section>
@@ -597,29 +531,6 @@ export default function OliveOil() {
             <p className="harvest-error" role="alert">{harvestError}</p>
           )}
           <p className="harvest-note">{t('olv.harvestNote')}</p>
-        </div>
-      </section>
-
-      {/* ── WHAT YOU TAKE HOME ───────────────────────────── */}
-      <section className="section olive-takeaway">
-        <div className="container">
-          <div className="olive-takeaway__grid">
-            <div className="olive-takeaway__img">
-              <img src="/images/olive-oil/solivé-best-olive-oils-store-display.png" alt="Solivé award display" />
-            </div>
-            <div>
-              <span className="section-label">{t('oliveOil.takeawayLabel')}</span>
-              <h2 className="section-title">{t('oliveOil.takeawayTitle')}</h2>
-              <ul className="olive-takeaway__list">
-                {takeaways.map((item, i) => (
-                  <li key={i}>
-                    <span className="olive-check">✓</span>
-                    {item.text}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
         </div>
       </section>
 

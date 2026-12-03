@@ -1021,3 +1021,19 @@
 
 /* Tax / shipping note beside prices */
 .qty-tax { flex-basis: 100%; font-size: 12px; color: var(--stone, #8a7f72); }
+
+/* The Journey: smaller, proportionate images (image ~40% of the row, fixed height) */
+.step-item { grid-template-columns: 2fr 3fr; min-height: 0; }
+.step-item__image { height: auto; min-height: 240px; }
+.step-item__image img { position: absolute; inset: 0; }
+.step-item__content { padding: 36px 48px; }
+.step-item__num { font-size: 48px; bottom: 14px; left: 16px; }
+@media (max-width: 900px) {
+  .step-item { grid-template-columns: 1fr; }
+  .step-item__image { height: 200px; min-height: 0; }
+  .step-item__content { padding: 24px 20px 28px; }
+}
+
+/* Shipping, one line under the order buttons */
+.ship-line { margin-top: 16px; font-size: 12.5px; line-height: 1.6; color: var(--stone); }
+.ship-line strong { color: var(--charcoal); font-weight: 600; }

@@ -9,7 +9,7 @@ import './FacilitiesSection.css';
 const I = ({ children }) => (
   <svg width="30" height="30" viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{children}</svg>
 );
-const ICONS = {
+export const ICONS = {
   gym:      <I><path d="M8 18v12M14 14v20M34 14v20M40 18v12M14 24h20"/></I>,
   billiard: <I><circle cx="24" cy="24" r="14"/><circle cx="24" cy="24" r="6"/><path d="M24 21v6"/></I>,
   bbq:      <I><path d="M10 20h28a14 14 0 01-28 0z"/><path d="M18 34l-4 8M30 34l4 8M24 34v8"/><path d="M18 8c0 3 3 3 3 6M26 8c0 3 3 3 3 6"/></I>,

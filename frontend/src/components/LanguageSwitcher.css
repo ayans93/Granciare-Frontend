@@ -25,11 +25,11 @@
 }
 
 /* When navbar is scrolled (light background) */
-.navbar--scrolled .lang-sw__trigger {
+.navbar--solid .lang-sw__trigger {
   border-color: rgba(40, 35, 30, 0.2);
   color: var(--charcoal);
 }
-.navbar--scrolled .lang-sw__trigger:hover {
+.navbar--solid .lang-sw__trigger:hover {
   border-color: var(--charcoal);
   color: var(--charcoal);
 }

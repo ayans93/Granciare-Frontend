@@ -228,6 +228,11 @@ const extra = {
     explorePoderetto: L('Explore Poderetto →', 'Scopri Poderetto →', 'Descubre Poderetto →', 'Découvrir Poderetto →', 'Descobrir Poderetto →', 'Objevte Poderetto →', 'Откройте Poderetto →'),
   },
 
+  /* ── Header (short label for the Book button on phones) ── */
+  navx: {
+    book:         L('Book', 'Prenota', 'Reservar', 'Réserver', 'Reservar', 'Rezervovat', 'Бронировать'),
+  },
+
   /* ── Location map (loads Google Maps only on request) ── */
   loc: {
     mapTitle:     L('Granciare Estate · Umbria, Italy', 'Tenuta Granciare · Umbria, Italia', 'Finca Granciare · Umbría, Italia', 'Domaine Granciare · Ombrie, Italie', 'Herdade Granciare · Úmbria, Itália', 'Statek Granciare · Umbrie, Itálie', 'Поместье Granciare · Умбрия, Италия'),

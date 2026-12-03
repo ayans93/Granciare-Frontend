@@ -1,10 +1,10 @@
 import { useState, useEffect } from 'react';
 import BookingWidget from '../components/BookingWidget';
 import GalleryShowcase from '../components/GalleryShowcase';
-import FacilitiesSection from '../components/FacilitiesSection';
+import { ICONS as FAC_ICONS } from '../components/FacilitiesSection';
 import PhotoAlbum from '../components/PhotoAlbum';
 import { useSitePhotos, categoryPhotos } from '../lib/sitePhotos';
-import LocationSection from '../components/LocationSection';
+import { BookingLocation } from '../components/LocationSection';
 import { useTranslation } from '../i18n/LanguageContext';
 import { supabase } from '../lib/supabase';
 import './Granciare.css';
@@ -95,26 +95,6 @@ const gallery = [
   '/images/pool/gallery-6.jpeg',
 ];
 
-const DEFAULT_TESTIMONIALS = [
-  {
-    review_text: "Granciare is unlike anything I've experienced. The olive oil tour alone was worth the journey from New York.",
-    reviewer_name: 'Sarah M.',
-    location: 'New York, USA',
-    rating: 5,
-  },
-  {
-    review_text: "Waking up to the Umbrian hills with a private chef preparing breakfast, this is what luxury travel should feel like.",
-    reviewer_name: 'James & Ellie T.',
-    location: 'London, UK',
-    rating: 5,
-  },
-  {
-    review_text: "The attention to detail is extraordinary. Every moment felt curated, yet completely authentic.",
-    reviewer_name: 'Marco F.',
-    location: 'Milan, Italy',
-    rating: 5,
-  },
-];
 
 export default function Granciare() {
   const [albumOpen, setAlbumOpen] = useState(false);
@@ -123,48 +103,15 @@ export default function Granciare() {
   // Highlight image: the featured photo of Admin > Photos > Stay > olive oil
   const oliveTeaser = categoryPhotos(adminPhotos, 'estate_olive_oil')?.[0]?.src || '/images/olive-oil/teaser.jpeg';
   const amenities = ta('granciare.amenities').map((a, i) => ({ ...a, Icon: AMENITY_ICONS[i] }));
-
-  // Testimonials — fetch from Supabase, fall back to defaults
-  const [testimonials, setTestimonials] = useState(DEFAULT_TESTIMONIALS);
-  const [carouselIdx, setCarouselIdx] = useState(0);
-
-  useEffect(() => {
-    supabase
-      .from('testimonials')
-      .select('*')
-      .eq('is_visible', true)
-      .order('sort_order')
-      .order('created_at')
-      .then(({ data }) => {
-        if (data && data.length > 0) {
-          setTestimonials(data);
-          setCarouselIdx(0);
-        }
-      });
-  }, []);
-
-  // Cards visible at once (3 on desktop, 1 on narrow screens); the carousel
-  // stops at the last full view so it never shows blank space.
-  const [perView, setPerView] = useState(() => (typeof window !== 'undefined' && window.innerWidth <= 900 ? 1 : 3));
-  useEffect(() => {
-    const onResize = () => setPerView(window.innerWidth <= 900 ? 1 : 3);
-    window.addEventListener('resize', onResize);
-    return () => window.removeEventListener('resize', onResize);
-  }, []);
-  const maxIdx = Math.max(0, testimonials.length - perView);
-  useEffect(() => { setCarouselIdx(i => Math.min(i, maxIdx)); }, [maxIdx]);
-
-  // Auto-advance carousel every 5 s
-  useEffect(() => {
-    if (maxIdx === 0) return undefined;
-    const timer = setInterval(() => {
-      setCarouselIdx(i => (i >= maxIdx ? 0 : i + 1));
-    }, 5000);
-    return () => clearInterval(timer);
-  }, [maxIdx]);
-
-  const prevSlide = () => setCarouselIdx(i => (i <= 0 ? maxIdx : i - 1));
-  const nextSlide = () => setCarouselIdx(i => (i >= maxIdx ? 0 : i + 1));
+  // Highlights folded in from the former Facilities section
+  ['gym', 'billiard', 'sauna', 'truffle'].forEach(key => {
+    amenities.push({
+      label: t(`fac.items.${key}.name`),
+      desc: t(`fac.items.${key}.desc`),
+      color: amenities.length % 2 ? 'grey' : 'warm',
+      Icon: () => FAC_ICONS[key],
+    });
+  });
 
   // Site config stats (fetched from Supabase site_config table)
   const [gStats, setGStats] = useState({
@@ -232,18 +179,15 @@ export default function Granciare() {
               <p className="granciare__body">{t('granciare.introPara1')}</p>
               <p className="granciare__body mt-16">{t('granciare.introPara2')}</p>
               <div className="granciare__stats">
-                <div className="stat">
-                  <span className="stat__number">{gStats.granciare_stat1_value}</span>
-                  <span className="stat__label">{gStats.granciare_stat1_label}</span>
-                </div>
-                <div className="stat">
-                  <span className="stat__number">{gStats.granciare_stat2_value}</span>
-                  <span className="stat__label">{gStats.granciare_stat2_label}</span>
-                </div>
-                <div className="stat">
-                  <span className="stat__number">{gStats.granciare_stat3_value}</span>
-                  <span className="stat__label">{gStats.granciare_stat3_label}</span>
-                </div>
+                {[1, 2, 3]
+                  .map(n => ({ value: gStats[`granciare_stat${n}_value`], label: gStats[`granciare_stat${n}_label`] }))
+                  .filter(st => String(st.value || '').trim())
+                  .map(st => (
+                    <div className="stat" key={st.label + st.value}>
+                      <span className="stat__number">{st.value}</span>
+                      <span className="stat__label">{st.label}</span>
+                    </div>
+                  ))}
               </div>
             </div>
             <div className="granciare__intro-images">
@@ -285,13 +229,7 @@ export default function Granciare() {
       </section>
 
       {/* ── GALLERY SHOWCASE ─────────────────────────────────── */}
-      {/* ── FACILITIES & AMENITIES ───────────────────────────── */}
-      <FacilitiesSection />
-
       <GalleryShowcase />
-
-      {/* ── LOCATION ─────────────────────────────────────────── */}
-      <LocationSection />
 
       {/* ── GALLERY ──────────────────────────────────────────── */}
       <section className="granciare__gallery">
@@ -326,51 +264,6 @@ export default function Granciare() {
       </section>
 
       {albumOpen && <PhotoAlbum onClose={() => setAlbumOpen(false)} />}
-
-      {/* ── TESTIMONIALS ─────────────────────────────────────── */}
-      <section className="section granciare__testimonials">
-        <div className="container">
-          <div className="text-center mb-48">
-            <span className="section-label" style={{justifyContent:'center'}}>{t('granciare.testimonialLabel')}</span>
-            <h2 className="section-title">{t('granciare.testimonialTitle')}</h2>
-          </div>
-          <div className="testimonials__carousel">
-            <div
-              className="testimonials__track"
-              style={{ transform: `translateX(-${carouselIdx * (100 / perView)}%)` }}
-            >
-              {testimonials.map((item, i) => (
-                <div key={i} className="testimonial-card" style={{ flex: `0 0 calc(100% / ${perView})` }}>
-                  <div className="testimonial-card__stars">
-                    {'★'.repeat(item.rating || 5)}
-                  </div>
-                  <blockquote className="testimonial-card__quote">"{item.review_text}"</blockquote>
-                  <div className="testimonial-card__author">
-                    <span className="testimonial-card__name">{item.reviewer_name}</span>
-                    <span className="testimonial-card__origin">{item.location}</span>
-                  </div>
-                </div>
-              ))}
-            </div>
-            {maxIdx > 0 && (
-              <div className="testimonials__nav">
-                <button className="testimonials__btn" onClick={prevSlide} aria-label="Previous">‹</button>
-                <div className="testimonials__dots">
-                  {Array.from({ length: maxIdx + 1 }, (_, i) => (
-                    <button
-                      key={i}
-                      className={`testimonials__dot${i === carouselIdx ? ' testimonials__dot--active' : ''}`}
-                      onClick={() => setCarouselIdx(i)}
-                      aria-label={`Go to review ${i + 1}`}
-                    />
-                  ))}
-                </div>
-                <button className="testimonials__btn" onClick={nextSlide} aria-label="Next">›</button>
-              </div>
-            )}
-          </div>
-        </div>
-      </section>
 
       {/* ── OLIVE OIL TEASER ─────────────────────────────────── */}
       <section className="section granciare__olive-teaser">
@@ -434,6 +327,7 @@ export default function Granciare() {
                   </div>
                 </a>
               </div>
+              <BookingLocation />
             </div>
             <BookingWidget variant="light" />
           </div>

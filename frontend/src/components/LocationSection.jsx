@@ -34,10 +34,66 @@ const icons = {
   ),
 };
 
+/** Map: a placeholder until the visitor chooses to load Google Maps (it sets its own cookies). */
+export function LocationMap() {
+  const { t } = useTranslation();
+  const [showMap, setShowMap] = useState(false);
+  return (
+  <div className="location__map">
+    {showMap ? (
+      <iframe
+        title="Granciare Estate location"
+        src={MAP_URL}
+        allowFullScreen
+        referrerPolicy="no-referrer-when-downgrade"
+      />
+    ) : (
+      <div className="location__map-placeholder">
+        <svg className="location__map-pin" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/>
+        </svg>
+        <p className="location__map-title">{t('loc.mapTitle')}</p>
+        <div className="location__map-actions">
+          <button type="button" className="btn btn-gold" onClick={() => setShowMap(true)}>{t('loc.showMap')}</button>
+          <a href={MAPS_LINK} target="_blank" rel="noreferrer" className="location__map-link">{t('loc.openMaps')} ↗</a>
+        </div>
+        <p className="location__map-note">{t('loc.mapNote')}</p>
+      </div>
+    )}
+  </div>
+  );
+}
+
+/**
+ * Compact "where we are" block for the Direct Booking section:
+ * the map plus the Getting Here travel times.
+ */
+export function BookingLocation() {
+  const { t, ta, lang } = useTranslation();
+  const getting = ta('location.categories')[2];
+  return (
+    <div className="booking-location">
+      <span className="booking-location__label">{t('location.label')}</span>
+      <LocationMap />
+      {getting && (
+        <div className="booking-location__getting">
+          <h3 className="location__cat-title">{getting.category}</h3>
+          <ul className="location__list">
+            {getting.places.map(({ name, detail }) => (
+              <li key={name} className="location__item">
+                <span className="location__item-name">{name}</span>
+                <span className="location__item-detail">{detail[lang] ?? detail['en']}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </div>
+  );
+}
+
 export default function LocationSection() {
   const { t, ta, lang } = useTranslation();
-  // Google Maps sets its own cookies, so the map only loads when the visitor asks for it
-  const [showMap, setShowMap] = useState(false);
 
   // ta() resolves the `category` string but `places` array passes through as raw —
   // we manually pick the right language for each place's detail below.
@@ -57,29 +113,7 @@ export default function LocationSection() {
 
       {/* Map + places */}
       <div className="location__body">
-        {/* Map: a placeholder until the visitor chooses to load Google Maps */}
-        <div className="location__map">
-          {showMap ? (
-            <iframe
-              title="Granciare Estate location"
-              src={MAP_URL}
-              allowFullScreen
-              referrerPolicy="no-referrer-when-downgrade"
-            />
-          ) : (
-            <div className="location__map-placeholder">
-              <svg className="location__map-pin" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/>
-              </svg>
-              <p className="location__map-title">{t('loc.mapTitle')}</p>
-              <div className="location__map-actions">
-                <button type="button" className="btn btn-gold" onClick={() => setShowMap(true)}>{t('loc.showMap')}</button>
-                <a href={MAPS_LINK} target="_blank" rel="noreferrer" className="location__map-link">{t('loc.openMaps')} ↗</a>
-              </div>
-              <p className="location__map-note">{t('loc.mapNote')}</p>
-            </div>
-          )}
-        </div>
+        <LocationMap />
 
         {/* Nearby places */}
         <div className="location__places">
