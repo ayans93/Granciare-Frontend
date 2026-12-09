@@ -491,17 +491,7 @@ export default function OliveOil() {
         </div>
       </section>
 
-      {/* ── IMMERSIVE BANNER ─────────────────────────────── */}
-      <section className="olive-banner">
-        <div className="olive-banner__bg">
-          <img src="/images/olive-oil/olive-oil-bottling-cases.jpeg" alt="Solivé bottling" />
-          <div className="olive-banner__overlay" />
-        </div>
-        <div className="container olive-banner__content">
-          <blockquote className="olive-banner__quote">{t('oliveOil.bannerQuote')}</blockquote>
-          <cite className="olive-banner__cite">{t('oliveOil.bannerCite')}</cite>
-        </div>
-      </section>
+      {/* Guest quote banner removed until a real guest review is available */}
 
       {/* ── HARVEST SIGNUP ───────────────────────────────── */}
       <section className="olive-harvest-signup">
