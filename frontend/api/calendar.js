@@ -13,6 +13,7 @@
  */
 
 import { getServerClient } from './_lib/supabase.js';
+import { BOOKINGS_OPEN_FROM } from './_lib/bookingWindow.js';
 
 // ── Helpers ───────────────────────────────────────────────
 function escapeIcal(str) {
@@ -53,6 +54,24 @@ function buildIcal(rows) {
     'X-WR-TIMEZONE:Europe/Rome',
     'X-WR-CALDESC:Confirmed stay bookings at Granciare Estate, Allerona, Umbria',
   ];
+
+  // Closed for renovation until bookings open (DTEND is exclusive: open day itself stays free).
+  // Starts today so channels that ignore past dates still read it.
+  const today = new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/Rome' }); // YYYY-MM-DD
+  if (today < BOOKINGS_OPEN_FROM) {
+    lines.push(
+      'BEGIN:VEVENT',
+      'UID:granciare-closed-until-opening@granciare.com',
+      `DTSTAMP:${now}`,
+      `DTSTART;VALUE=DATE:${toIcalDate(today)}`,
+      `DTEND;VALUE=DATE:${toIcalDate(BOOKINGS_OPEN_FROM)}`,
+      'SUMMARY:Closed until 31 March 2027 · Granciare Estate',
+      'DESCRIPTION:Closed for renovation. Bookings open from 1 April 2027.',
+      'STATUS:CONFIRMED',
+      'TRANSP:OPAQUE',
+      'END:VEVENT'
+    );
+  }
 
   for (const row of rows) {
     const checkIn  = toIcalDate(row.check_in);
