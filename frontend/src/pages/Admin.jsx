@@ -285,6 +285,18 @@ function StayRequests({ adminName }) {
           fetch()
           return
         }
+        // Bookings made on other channels (Awaze) block the entire villa
+        try {
+          const ext = await window.fetch('/api/booked-dates?fresh=1').then(r => r.json())
+          const hit = (ext.bookedRanges || []).find(b => b.source && b.checkIn < row.check_out && b.checkOut > row.check_in)
+          if (hit) {
+            window.alert(`These dates overlap a booking made on ${hit.source} (${fmt(hit.checkIn)} → ${fmt(hit.checkOut)}).\n\nThe villa is not available for these nights.`)
+            fetch()
+            return
+          }
+        } catch {
+          if (!window.confirm('Could not check the Awaze calendar. Confirm this stay anyway?')) { fetch(); return }
+        }
       }
     }
     await supabase.from('stay_requests').update({ status }).eq('id', id)

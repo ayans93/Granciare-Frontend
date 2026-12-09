@@ -34,6 +34,7 @@ import { notify } from './_lib/notify.js';
 import { escapeHtml as esc, sendMail, ESTATE_EMAIL } from './_lib/mail.js';
 import { BOOKINGS_OPEN_FROM } from './_lib/bookingWindow.js';
 import { stayRuleFor } from './_lib/stayRules.js';
+import { externalBlocks, overlapping } from './_lib/externalCalendars.js';
 import { accommodationById } from './_lib/accommodation.js';
 
 // ── CORS helper ───────────────────────────────────────────────
@@ -313,6 +314,12 @@ export default async function handler(req, res) {
   if (!(stayNights >= stayRule.min && stayNights <= stayRule.max)) {
     return res.status(400).json({ error: `Stays starting on these dates must be between ${stayRule.min} and ${stayRule.max} nights.` });
   }
+  // Dates already booked on another channel (Awaze) are not available for any accommodation
+  const ext = await externalBlocks();
+  if (overlapping(ext.blocks, checkIn, checkOut)) {
+    return res.status(409).json({ error: 'Sorry, these dates are no longer available. Please choose other dates.' });
+  }
+
   // Guests choose the accommodation that suits their group (ground floor ~6, first floor ~10,
   // entire villa ~16); only infants (up to 3 years) are counted on the form.
   const infantCount = infants === undefined || infants === '' ? 0 : Number(infants);
