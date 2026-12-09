@@ -7,6 +7,7 @@ import { BOTTLE_SIZES, sizeById, checkOrder, formatVolume } from '../lib/oilRule
 import { COUNTRY_CODES, guessCountry, countryName, FIVE_L_SERVICEABLE } from '../lib/countries';
 import './OliveOil.css';
 import { anyInView } from '../lib/inView';
+import { bottlesLabel } from '../lib/plural';
 import { useSitePhotos, fetchSitePhotos, categoryPhotos } from '../lib/sitePhotos';
 import { Lightbox } from '../components/PhotoAlbum';
 
@@ -577,7 +578,7 @@ export default function OliveOil() {
                   <div className="form-group">
                     <label>{t('oliveOil.numberOfBottles')}</label>
                     <select name="bottles" value={isCustom ? 'custom' : String(selection)} onChange={e => chooseQty(e.target.value)}>
-                      {size.presets.map(n => <option key={n} value={n}>{t('olv.bottlesOpt', { n })}</option>)}
+                      {size.presets.map(n => <option key={n} value={n}>{bottlesLabel(n, t, lang)}</option>)}
                       <option value="custom">{t('olv.customOpt')}</option>
                     </select>
                     {isCustom && (
