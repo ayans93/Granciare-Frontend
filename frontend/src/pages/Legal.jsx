@@ -6,7 +6,7 @@
 import { useTranslation } from '../i18n/LanguageContext';
 import './Legal.css';
 
-const UPDATED = '1 December 2026';
+const UPDATED = '9 December 2026';
 
 function LegalPage({ title, children }) {
   const { t } = useTranslation();
@@ -51,6 +51,7 @@ export function PrivacyPolicy() {
       <ul>
         <li><strong>Language preference</strong> (<code>granciare_lang</code>, browser local storage): remembers the language you chose. Kept until you clear your browser data.</li>
         <li><strong>Staff sign-in</strong> (Supabase session, browser local storage): used only on the estate's private admin area, never for website visitors.</li>
+        <li><strong>Security cookie</strong> (<code>__cf_bm</code>, set by Cloudflare on behalf of our database provider Supabase, domain supabase.co): distinguishes people from automated bots to protect the service. It holds no personal profile, is not used for advertising or analytics, and expires after 30 minutes.</li>
       </ul>
       <p>Fonts are served from our own website, so loading a page does not send your data to font providers. The map in the Location section is provided by Google Maps and loads only if you click "Show interactive map"; Google may then set its own cookies under <a href="https://policies.google.com/privacy" target="_blank" rel="noreferrer">Google's privacy policy</a>. Links to Instagram, Facebook and WhatsApp take you to those services, which apply their own policies. You can delete stored data at any time in your browser settings.</p>
 
