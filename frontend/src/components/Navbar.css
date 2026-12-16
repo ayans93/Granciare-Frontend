@@ -37,7 +37,7 @@
 
 /* Overlay (home, over the hero): fully transparent, white logo and icons */
 .navbar--overlay { background: transparent; }
-.navbar--overlay .navbar__logo-text { display: flex; flex-direction: column; align-items: center; }
+.navbar__logo-text { display: flex; flex-direction: column; align-items: center; }
 /* Crab mark: one image used as a mask, so it takes the logo colour (white over the hero, dark elsewhere) */
 .navbar__logo-mark {
   width: 40px; height: 40px;
@@ -48,7 +48,7 @@
   transition: background-color 0.35s ease;
 }
 .navbar--overlay .navbar__logo-mark { background-color: #fff; }
-.navbar__logo-main { color: #fff; }
+.navbar--overlay .navbar__logo-main { color: #fff; }
 .navbar--overlay .navbar__logo-sub { color: rgba(255,255,255,0.85); }
 .navbar--overlay .navbar__burger span { background: #fff; }
 .navbar--overlay .lang-sw__trigger { border-color: rgba(255,255,255,0.45); color: #fff; }
