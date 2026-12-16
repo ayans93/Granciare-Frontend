@@ -10,6 +10,8 @@
   body .story-poderetto .story-land__grid { grid-template-columns: 1fr; gap: 32px; }
   body .story-poderetto .story-land__images { height: auto; }
   body .story-poderetto .story-land__img-main { position: relative; width: 100%; height: 280px; }
+  /* Our Story · estate photo: fit inside its 300px frame instead of spilling over the next section */
+  body .story-land__img-main { height: 100%; }
 }
 
 /* ── Phones ─────────────────────────────────────────────────── */
@@ -41,6 +43,7 @@
   body .gallery__grid { grid-template-columns: repeat(2, 1fr); grid-template-rows: none; grid-auto-rows: 140px; gap: 3px; }
   body .gallery__item--1 { grid-column: 1 / 3; grid-row: span 2; }
   body .gallery__item--4 { grid-column: auto; }
+  body .gallery__item--6 { grid-column: 1 / 3; }  /* last photo full width so the grid has no empty cell */
 
   /* Booking form · tap-friendly tags */
   body .tag { min-height: 34px; padding-top: 6px; padding-bottom: 6px; }
