@@ -196,8 +196,6 @@ const CATEGORIES = [
       '/images/olive-oil/olive-oil-extraction-centrifuge-flow.jpeg',
       '/images/olive-oil/olive-oil-extraction-closeup.jpeg',
       '/images/olive-oil/olive-oil-mill-machinery.jpeg',
-      '/images/olive-oil/olive-oil-bottling-cases.jpeg',
-      '/images/olive-oil/olive-oil-bottling-pallets.jpeg',
       '/images/olive-oil/olive-oil-fresh-pressed-flow.jpeg',
       '/images/olive-oil/olive-oil-extraction-threads.jpeg',
       '/images/olive-oil/olive-harvest-branch-black-olives.jpeg',
