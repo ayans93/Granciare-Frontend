@@ -37,7 +37,18 @@
 
 /* Overlay (home, over the hero): fully transparent, white logo and icons */
 .navbar--overlay { background: transparent; }
-.navbar--overlay .navbar__logo-main { color: #fff; }
+.navbar--overlay .navbar__logo-text { display: flex; flex-direction: column; align-items: center; }
+/* Crab mark: one image used as a mask, so it takes the logo colour (white over the hero, dark elsewhere) */
+.navbar__logo-mark {
+  width: 40px; height: 40px;
+  flex-shrink: 0;
+  background-color: var(--charcoal);
+  -webkit-mask: url('/logo-crab-mask.png') center / contain no-repeat;
+  mask: url('/logo-crab-mask.png') center / contain no-repeat;
+  transition: background-color 0.35s ease;
+}
+.navbar--overlay .navbar__logo-mark { background-color: #fff; }
+.navbar__logo-main { color: #fff; }
 .navbar--overlay .navbar__logo-sub { color: rgba(255,255,255,0.85); }
 .navbar--overlay .navbar__burger span { background: #fff; }
 .navbar--overlay .lang-sw__trigger { border-color: rgba(255,255,255,0.45); color: #fff; }
@@ -60,8 +71,9 @@
 /* Logo */
 .navbar__logo {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   align-items: center;
+  gap: 10px;
   line-height: 1;
   text-align: center;
   transition: opacity 0.4s ease, transform 0.4s ease, visibility 0.4s;
@@ -219,6 +231,8 @@
   .navbar__lang { display: none; }
   .navbar__drawer-lang { display: block; }
   .navbar__logo-main { font-size: 20px; }
+  .navbar__logo { gap: 7px; }
+  .navbar__logo-mark { width: 30px; height: 30px; }
   .navbar__logo-sub { font-size: 8px; letter-spacing: 0.18em; }
   .navbar__book { padding: 9px 14px; font-size: 10px; letter-spacing: 0.08em; }
   .navbar__book-long { display: none; }
@@ -230,4 +244,5 @@
 @media (max-width: 380px) {
   .navbar__book { padding: 8px 10px; font-size: 9.5px; }
   .navbar__logo-main { font-size: 18px; }
+  .navbar__logo-mark { width: 26px; height: 26px; }
 }

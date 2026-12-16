@@ -96,8 +96,11 @@ export default function Navbar() {
 
         {/* Logo */}
         <Link to="/" className="navbar__logo" onClick={handleLogoClick} aria-hidden={mode === 'slim'} tabIndex={mode === 'slim' ? -1 : 0}>
-          <span className="navbar__logo-main">Granciare</span>
-          <span className="navbar__logo-sub">{t('nav.logoSub')}</span>
+          <span className="navbar__logo-mark" aria-hidden="true" />
+          <span className="navbar__logo-text">
+            <span className="navbar__logo-main">Granciare</span>
+            <span className="navbar__logo-sub">{t('nav.logoSub')}</span>
+          </span>
         </Link>
 
         {/* Language + Book a Stay */}
