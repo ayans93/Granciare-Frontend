@@ -184,7 +184,7 @@ const extra = {
     extraCost: L('Additional cost', 'Costo aggiuntivo', 'Coste adicional', 'En supplément', 'Custo adicional', 'Za příplatek', 'За доплату'),
     items: {
       gym:      { name: L('Gym', 'Palestra', 'Gimnasio', 'Salle de sport', 'Ginásio', 'Posilovna', 'Тренажёрный зал'),
-                  desc: L('Keep up your routine in the estate\'s own fitness room.', 'Mantieni la tua routine nella sala fitness della tenuta.', 'Mantén tu rutina en la sala de fitness de la finca.', 'Gardez votre routine dans la salle de sport du domaine.', 'Mantenha a sua rotina na sala de fitness da herdade.', 'Udržte si formu ve vlastní posilovně statku.', 'Поддерживайте форму в собственном фитнес-зале поместья.') },
+                  desc: L('Keep up your routine in the estate\'s own fitness room.', 'Mantieni la tua routine nella sala fitness dell\'agriturismo.', 'Mantén tu rutina en la sala de fitness de la finca.', 'Gardez votre routine dans la salle de sport du domaine.', 'Mantenha a sua rotina na sala de fitness da herdade.', 'Udržte si formu ve vlastní posilovně statku.', 'Поддерживайте форму в собственном фитнес-зале поместья.') },
       billiard: { name: L('Billiard room', 'Sala biliardo', 'Sala de billar', 'Salle de billard', 'Sala de bilhar', 'Kulečníkový salonek', 'Бильярдная'),
                   desc: L('A classic games room for evenings with family and friends.', 'Una classica sala giochi per le serate con famiglia e amici.', 'Una clásica sala de juegos para las noches con familia y amigos.', 'Une salle de jeux classique pour les soirées en famille ou entre amis.', 'Uma clássica sala de jogos para serões com família e amigos.', 'Klasická herna pro večery s rodinou a přáteli.', 'Классическая игровая комната для вечеров с семьёй и друзьями.') },
       bbq:      { name: L('Two barbecue areas', 'Due aree barbecue', 'Dos zonas de barbacoa', 'Deux espaces barbecue', 'Duas zonas de churrasco', 'Dvě grilovací místa', 'Две зоны барбекю'),
@@ -217,7 +217,7 @@ const extra = {
     fastest:      L('Fastest response', 'Risposta più rapida', 'Respuesta más rápida', 'Réponse la plus rapide', 'Resposta mais rápida', 'Nejrychlejší odpověď', 'Самый быстрый ответ'),
     email:        L('Email', 'Email', 'Correo', 'E-mail', 'Email', 'E-mail', 'Эл. почта'),
     phone:        L('Phone', 'Telefono', 'Teléfono', 'Téléphone', 'Telefone', 'Telefon', 'Телефон'),
-    stickySub:    L('Private estate · Up to 16 guests', 'Tenuta privata · Fino a 16 ospiti', 'Finca privada · Hasta 16 huéspedes', 'Domaine privé · Jusqu\'à 16 personnes', 'Herdade privada · Até 16 hóspedes', 'Soukromý statek · Až 16 hostů', 'Частное поместье · До 16 гостей'),
+    stickySub:    L('Private estate · Up to 16 guests', 'Agriturismo privato · Fino a 16 ospiti', 'Finca privada · Hasta 16 huéspedes', 'Domaine privé · Jusqu\'à 16 personnes', 'Herdade privada · Até 16 hóspedes', 'Soukromý statek · Až 16 hostů', 'Частное поместье · До 16 гостей'),
     bookNow:      L('Book Now →', 'Prenota ora →', 'Reservar ahora →', 'Réserver →', 'Reservar →', 'Rezervovat →', 'Забронировать →'),
   },
 
@@ -242,7 +242,7 @@ const extra = {
 
   /* ── Location map (loads Google Maps only on request) ── */
   loc: {
-    mapTitle:     L('Granciare Estate · Umbria, Italy', 'Tenuta Granciare · Umbria, Italia', 'Finca Granciare · Umbría, Italia', 'Domaine Granciare · Ombrie, Italie', 'Herdade Granciare · Úmbria, Itália', 'Statek Granciare · Umbrie, Itálie', 'Поместье Granciare · Умбрия, Италия'),
+    mapTitle:     L('Granciare Estate · Umbria, Italy', 'Agriturismo Granciare · Umbria, Italia', 'Finca Granciare · Umbría, Italia', 'Domaine Granciare · Ombrie, Italie', 'Herdade Granciare · Úmbria, Itália', 'Statek Granciare · Umbrie, Itálie', 'Поместье Granciare · Умбрия, Италия'),
     showMap:      L('Show interactive map', 'Mostra la mappa interattiva', 'Mostrar el mapa interactivo', 'Afficher la carte interactive', 'Mostrar o mapa interativo', 'Zobrazit interaktivní mapu', 'Показать интерактивную карту'),
     openMaps:     L('Open in Google Maps', 'Apri in Google Maps', 'Abrir en Google Maps', 'Ouvrir dans Google Maps', 'Abrir no Google Maps', 'Otevřít v Google Maps', 'Открыть в Google Maps'),
     mapNote:      L('The interactive map is provided by Google, which may set cookies once it loads.', 'La mappa interattiva è fornita da Google, che può impostare cookie una volta caricata.', 'El mapa interactivo lo proporciona Google, que puede instalar cookies al cargarse.', 'La carte interactive est fournie par Google, qui peut déposer des cookies une fois chargée.', 'O mapa interativo é fornecido pela Google, que pode definir cookies quando é carregado.', 'Interaktivní mapu poskytuje Google, který po jejím načtení může ukládat cookies.', 'Интерактивная карта предоставлена сервисом Google; после её загрузки Google может сохранять файлы cookie.'),
